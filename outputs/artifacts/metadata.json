@@ -1,0 +1,43 @@
+{
+  "dataset": "SMS Spam Collection (UCI ML Repository, Almeida & Hidalgo 2011)",
+  "source_used": "local file data/raw/SMSSpamCollection",
+  "raw_messages": 5574,
+  "unique_messages_after_dedup": 5160,
+  "sample_size": 2000,
+  "test_size": 0.25,
+  "random_state": 42,
+  "label_mapping": {
+    "ham": 0,
+    "spam": 1
+  },
+  "positive_class": "spam",
+  "train_shape": [
+    1500,
+    2189
+  ],
+  "test_shape": [
+    500,
+    2189
+  ],
+  "train_spam": 187,
+  "test_spam": 62,
+  "tfidf_params": {
+    "max_features": 3000,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "max_df": 0.95,
+    "sublinear_tf": true,
+    "norm": "l2",
+    "token_pattern": "(?u)\\b[a-z][a-z]+\\b"
+  },
+  "stop_words": "sklearn ENGLISH_STOP_WORDS minus [call, now, please, get, find] plus [ll, ve, re]",
+  "train_sparsity": 0.99641,
+  "versions": {
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  }
+}
