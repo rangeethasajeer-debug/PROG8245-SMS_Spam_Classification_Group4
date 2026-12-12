@@ -1,0 +1,4 @@
+Model,Features,Algorithm,Accuracy,Precision,Recall,F1,Training time (s)
+TF-IDF + Naive Bayes,"TF-IDF (2,189 terms, sparse)",Multinomial Naive Bayes,0.99,1.0,0.9193548387096774,0.957983193277311,0.0018771789999618704
+SVD + Logistic Regression,TF-IDF -> TruncatedSVD (100 components),Logistic Regression,0.97,0.9607843137254902,0.7903225806451613,0.8672566371681416,0.11208274999995638
+PCA + Logistic Regression,TF-IDF -> StandardScaler -> PCA (100 components),Logistic Regression,0.978,0.8923076923076924,0.9354838709677419,0.9133858267716536,1.338489299999992
