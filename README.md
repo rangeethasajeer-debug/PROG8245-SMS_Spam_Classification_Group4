@@ -18,7 +18,7 @@ PROG8245-SMS_Spam_Classification/
 ├── outputs/
 │   ├── artifacts/                Part 1 handoff: TF-IDF matrices, labels, vectorizer, train/test CSVs
 │   ├── figures/                  PNGs saved by the notebook (used in slides)
-│   └── results/                  metrics_comparison.csv (Part 4)
+│   └── results/                  metrics_comparison.csv (Part 5)
 ├── src/
 │   ├── config.py                 shared settings: paths, seed, split, stopwords, TF-IDF, n_components
 │   ├── plot_style.py             project colours, apply_style(), savefig()
@@ -30,14 +30,14 @@ PROG8245-SMS_Spam_Classification/
 │   ├── features/
 │   │   ├── tfidf_extractor.py    TfidfFeatureExtractor (Member A, done)
 │   │   ├── svd_reducer.py        SVDReducer            (Member C, stub)
-│   │   └── pca_reducer.py        PCAReducer            (Member D, stub)
+│   │   └── pca_reducer.py        PCAReducer            (Member D, done)
 │   ├── models/
 │   │   ├── base_classifier.py    BaseClassifier (abstract)     (Member B, stub)
 │   │   ├── naive_bayes_classifier.py          NaiveBayesClassifier         (Member B, stub)
 │   │   └── logistic_regression_classifier.py  LogisticRegressionClassifier (Member C, reused by D, stub)
 │   └── evaluation/
 │       ├── model_evaluator.py    ModelEvaluator: evaluate(), plot_cm()     (Member B, stub)
-│       └── model_comparison.py   ModelComparison: final table + 1x3 figure (Member D, stub)
+│       └── model_comparison.py   ModelComparison: final table + 1x3 figure (Member D, done)
 ├── tests/                        pytest unit tests, one file per class
 ├── SMS-Spam Classification.ipynb the shared notebook: imports from src/, holds markdown and plots
 ├── requirements.txt
