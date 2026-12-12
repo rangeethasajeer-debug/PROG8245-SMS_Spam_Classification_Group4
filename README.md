@@ -29,14 +29,14 @@ PROG8245-SMS_Spam_Classification/
 │   │   └── artifact_store.py     ArtifactStore       (Member A, done)
 │   ├── features/
 │   │   ├── tfidf_extractor.py    TfidfFeatureExtractor (Member A, done)
-│   │   ├── svd_reducer.py        SVDReducer            (Member C, stub)
+│   │   ├── svd_reducer.py        SVDReducer            (Member C, done)
 │   │   └── pca_reducer.py        PCAReducer            (Member D, done)
 │   ├── models/
-│   │   ├── base_classifier.py    BaseClassifier (abstract)     (Member B, stub)
-│   │   ├── naive_bayes_classifier.py          NaiveBayesClassifier         (Member B, stub)
-│   │   └── logistic_regression_classifier.py  LogisticRegressionClassifier (Member C, reused by D, stub)
+│   │   ├── base_classifier.py    BaseClassifier (abstract)     (Member B, done)
+│   │   ├── naive_bayes_classifier.py          NaiveBayesClassifier         (Member B, done)
+│   │   └── logistic_regression_classifier.py  LogisticRegressionClassifier (Member C, reused by D, done)
 │   └── evaluation/
-│       ├── model_evaluator.py    ModelEvaluator: evaluate(), plot_cm()     (Member B, stub)
+│       ├── model_evaluator.py    ModelEvaluator: evaluate(), plot_cm()     (Member B, done)
 │       └── model_comparison.py   ModelComparison: final table + 1x3 figure (Member D, done)
 ├── tests/                        pytest unit tests, one file per class
 ├── SMS-Spam Classification.ipynb the shared notebook: imports from src/, holds markdown and plots
