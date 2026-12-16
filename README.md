@@ -9,7 +9,7 @@ Text classification of 2,000 SMS messages (spam vs ham, SMS Spam Collection from
 ## Group members
 - Rangeetha 9081357
 - Nnamdi 9085175
-- Carlos 9118300
+- Carlos 9118309
 - Davisen 8899632
 
 ## Project structure
