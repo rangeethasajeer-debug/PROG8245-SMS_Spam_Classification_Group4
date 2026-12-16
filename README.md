@@ -6,6 +6,12 @@ Text classification of 2,000 SMS messages (spam vs ham, SMS Spam Collection from
 2. TF-IDF → TruncatedSVD (LSA, 100 components) → Logistic Regression
 3. TF-IDF → StandardScaler → PCA (100 components) → Logistic Regression
 
+## Group members
+- Rangeetha 9081357
+- Nnamdi 9085175
+- Carlos 9118300
+- Davisen 8899632
+
 ## Project structure
 
 ```
