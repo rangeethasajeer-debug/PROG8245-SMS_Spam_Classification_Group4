@@ -42,7 +42,6 @@ dependencies = [
     "pytest>=9.2.0",
     "python-dateutil==4.0.0",
     "pyzmq==27.3.0",
-    "sci-kit==0.1.0",
     "scikit-learn==1.9.1",
     "scipy==1.18.1",
     "seaborn==0.13.2",

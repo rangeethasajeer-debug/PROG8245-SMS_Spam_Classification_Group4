@@ -46,11 +46,14 @@ PROG8245-SMS_Spam_Classification/
 │       └── model_comparison.py   ModelComparison: final table + 1x3 figure (Member D, done)
 ├── tests/                        pytest unit tests, one file per class
 ├── SMS-Spam Classification.ipynb the shared notebook: imports from src/, holds markdown and plots
-├── requirements.txt
+├── requirements.txt              pinned packages (exported from uv.lock)
+├── pyproject.toml / uv.lock      the same dependencies for uv users
 └── .gitignore
 ```
 
 ## Setup
+
+Requires **Python 3.14** (the pinned package versions need it).
 
 ```bash
 python -m venv .venv
@@ -58,6 +61,10 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 pytest
 ```
+
+With uv instead: `uv sync`, then `uv run pytest`.
+
+Then open the notebook and use **Kernel → Restart & Run All**. It runs top to bottom in under a minute and rewrites everything in `outputs/`. The metrics are identical on every run; training times vary by machine.
 
 Open `SMS-Spam Classification.ipynb` from the project root. If `data/raw/SMSSpamCollection` is missing, `DataLoader` downloads it.
 

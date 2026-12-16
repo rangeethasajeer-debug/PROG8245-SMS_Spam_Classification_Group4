@@ -62,15 +62,36 @@ class ModelComparison:
         return fig
 
     def plot_metrics(self, save_as: str | None = None):
-        """Grouped bars of accuracy and spam precision / recall / F1 for every model."""
-        t = self.table().set_index("Model")[METRICS]
-        fig, ax = plt.subplots(figsize=(9, 4.5))
-        t.T.plot.bar(ax=ax, rot=0, width=0.8, color=plt.cm.Blues(np.linspace(0.4, 0.9, len(t))))
+        """Every metric in the comparison table, in two panels.
+
+        Left: grouped bars of accuracy and spam precision / recall / F1 (the y-axis is
+        zoomed in, and the panel says so). Right: training time per model on a log
+        scale, because the models differ by orders of magnitude.
+        """
+        t = self.table().set_index("Model")
+        scores = t[METRICS]
+        colors = plt.cm.Blues(np.linspace(0.4, 0.9, len(t)))
+        fig, (ax, ax_time) = plt.subplots(1, 2, figsize=(14, 4.8), gridspec_kw={"width_ratios": [2.3, 1]})
+
+        scores.T.plot.bar(ax=ax, rot=0, width=0.8, color=colors)
         for container in ax.containers:
             ax.bar_label(container, fmt="%.3f", fontsize=8, padding=2)
-        ax.set(title="Accuracy and spam-class precision, recall, F1", ylabel="score",
-               ylim=(max(0.0, t.values.min() - 0.1), 1.03))
-        ax.legend(title=None, loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=len(t), frameon=False)
+        y_min = max(0.0, scores.values.min() - 0.1)
+        ax.set(title="Accuracy and spam-class precision, recall, F1", ylabel="score", ylim=(y_min, 1.03))
+        ax.text(0.0, -0.13, f"Note: the y-axis starts at {y_min:.2f}, not 0, to make the differences visible.",
+                transform=ax.transAxes, fontsize=8, style="italic")
+        ax.legend(title=None, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=len(t), frameon=False)
+
+        times = t["Training time (s)"].astype(float)
+        bars = ax_time.barh(range(len(t)), times.values, color=colors)
+        ax_time.set_yticks(range(len(t)), t.index)
+        ax_time.invert_yaxis()
+        ax_time.set_xscale("log")
+        ax_time.bar_label(bars, labels=[f"{v * 1000:,.1f} ms" if v < 1 else f"{v:.2f} s" for v in times],
+                          fontsize=8, padding=3)
+        ax_time.set_xlim(times.min() / 3, times.max() * 8)
+        ax_time.set(title="Training time (log scale)", xlabel="seconds (reduction + classifier fit)")
+        plt.tight_layout()
         savefig(save_as, fig)
         return fig
 
